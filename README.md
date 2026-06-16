@@ -9,10 +9,10 @@ A real-time Command and Control (C2) system that performs distributed sensor fus
 │                        AEGIS C2 ENGINE                          │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                 │
-│  ┌──────────────┐  ┌──────────────┐                            │
-│  │ airplanes.live│  │  adsb.fi     │   Ingestion Workers       │
-│  │   Worker      │  │   Worker     │   (Concurrent Fetchers)   │
-│  └──────┬───────┘  └──────┬───────┘                            │
+│  ┌──────────────┐  ┌──────────────┐                             │
+│  │airplanes.live│  │   adsb.fi    │    Ingestion Workers        │
+│  │    Worker    │  │    Worker    │   (Concurrent Fetchers)     │
+│  └──────┬───────┘  └──────┬───────┘                             │
 │         │                  │                                    │
 │         └────────┬─────────┘                                    │
 │                  ▼                                              │
@@ -22,23 +22,23 @@ A real-time Command and Control (C2) system that performs distributed sensor fus
 │                  ▼                                              │
 │         ┌────────────────┐                                      │
 │         │ Fusion Engine  │   Track Correlation + Dedup          │
-│         │ (RWMutex)      │   Freshest Data Wins                │
+│         │ (RWMutex)      │   Freshest Data Wins                 │
 │         └────────┬───────┘                                      │
 │                  ▼                                              │
 │         ┌────────────────┐                                      │
-│         │ Emergency      │   Squawk 7500/7600/7700             │
-│         │ Anomaly Engine │   Vertical Speed Anomalies          │
+│         │ Emergency      │   Squawk 7500/7600/7700              │
+│         │ Anomaly Engine │   Vertical Speed Anomalies           │
 │         └────────┬───────┘                                      │
 │                  ▼                                              │
 │         ┌────────────────┐                                      │
-│         │ WebSocket Srv  │   10 ticks/sec egress               │
+│         │ WebSocket Srv  │   10 ticks/sec egress                │
 │         │ (/ws)          │                                      │
 │         └────────┬───────┘                                      │
 │                  │                                              │
 └──────────────────┼──────────────────────────────────────────────┘
                    ▼
 ┌─────────────────────────────────────────────────────────────────┐
-│                     AEGIS C2 INTERFACE                           │
+│                     AEGIS C2 INTERFACE                          │
 ├─────────────────────────────────────────────────────────────────┤
 │  React + Vite + TypeScript                                      │
 │  ┌─────────────────────────────────────────────────────────┐    │
@@ -46,10 +46,10 @@ A real-time Command and Control (C2) system that performs distributed sensor fus
 │  │  useRef for high-freq updates (no re-renders)           │    │
 │  └──────────────┬──────────────────────────────────────────┘    │
 │                 ▼                                               │
-│  ┌────────────────────────┐  ┌──────────────────────────────┐  │
-│  │  react-globe.gl        │  │  shadcn/ui Tactical Sidebar  │  │
-│  │  WebGL 3D Globe        │  │  Threat Panel + Stats        │  │
-│  └────────────────────────┘  └──────────────────────────────┘  │
+│  ┌────────────────────────┐  ┌──────────────────────────────┐   │
+│  │  react-globe.gl        │  │  shadcn/ui Tactical Sidebar  │   │
+│  │  WebGL 3D Globe        │  │  Threat Panel + Stats        │   │
+│  └────────────────────────┘  └──────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -77,5 +77,5 @@ npm run dev
 
 ## Data Sources
 
-- [airplanes.live](https://api.airplanes.live/v2/) — ADS-B Exchange v2 schema
-- [adsb.fi](https://opendata.adsb.fi/api/v2/) — ADS-B Exchange v2 schema
+- [airplanes.live](https://airplanes.live/) — ADS-B Exchange v2 schema
+- [adsb.fi](https://adsb.fi/) — ADS-B Exchange v2 schema
