@@ -13,8 +13,8 @@ A real-time Command and Control (C2) system that performs distributed sensor fus
 │  │airplanes.live│  │   adsb.fi    │    Ingestion Workers        │
 │  │    Worker    │  │    Worker    │   (Concurrent Fetchers)     │
 │  └──────┬───────┘  └──────┬───────┘                             │
-│         │                 │                                    │
-│         └────────┬────────┘                                    │
+│         │                 │                                     │
+│         └────────┬────────┘                                     │
 │                  ▼                                              │
 │         ┌────────────────┐                                      │
 │         │  Go Channel    │   Unified Aircraft Stream            │
